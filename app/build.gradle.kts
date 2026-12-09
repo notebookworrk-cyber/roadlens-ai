@@ -37,8 +37,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    // Kotlin 2.4.0 rejects the old kotlinOptions.jvmTarget — migrated to
+    // the compilerOptions DSL (CI run #7 failure, 2026-12-09).
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 
     buildFeatures {
