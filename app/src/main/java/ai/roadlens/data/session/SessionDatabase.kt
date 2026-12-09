@@ -38,14 +38,18 @@ interface SessionDao {
     @Insert
     suspend fun insert(session: SessionEntity): Long
 
+    // DELETE @Query methods return the affected-row count (Int), not Unit:
+    // Room 2.6.1's KSP processor crashed on suspend funs returning Unit
+    // ("unexpected jvm signature V", CI run #9). Int is also the canonical
+    // Room pattern for write queries.
     @Query("DELETE FROM sessions WHERE id = :id")
-    suspend fun deleteById(id: Long)
+    suspend fun deleteById(id: Long): Int
 
     @Query("DELETE FROM sessions")
-    suspend fun deleteAll()
+    suspend fun deleteAll(): Int
 
     @Query("DELETE FROM sessions WHERE endedAtMillis < :olderThanMillis")
-    suspend fun deleteOlderThan(olderThanMillis: Long)
+    suspend fun deleteOlderThan(olderThanMillis: Long): Int
 }
 
 @Database(entities = [SessionEntity::class], version = 1, exportSchema = false)
