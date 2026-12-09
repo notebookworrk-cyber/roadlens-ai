@@ -7,10 +7,11 @@ A task is COMPLETED only with evidence.
 
 ## Evidence key
 
-- **E1:** `:core:engine:test` - 29 JVM tests passed (Gradle, JDK 21).
+- **E1:** `:core:engine:test` - 30 JVM tests passed (Gradle, JDK 21), including real YOLOv8n-seg ONNX inference.
 - **E2:** source review of the Android application tree.
-- **E3:** `:app:assembleDebug` succeeded; `app-debug.apk` produced (225 MB debug, all ABIs). `:app:lintDebug`: 0 errors, 49 warnings.
+- **E3:** `:app:assembleDebug` succeeded; `app-debug.apk` produced (287 MB debug, all ABIs, ONNX Runtime + bundled model). `:app:lintDebug`: 0 errors, 49 warnings.
 - **E4:** on-device measurement - unavailable, no Android device in the environment.
+- **E5:** real inference on `bus.jpg` - Bus, 0.802 confidence, 117x75 mask, 5598 mask pixels.
 
 ## Phase tracker
 
@@ -24,8 +25,8 @@ A task is COMPLETED only with evidence.
 | P1 | Indian plate validation | COMPLETED | E1 (`IndianPlateValidatorTest`) |
 | P1 | Colour analysis | COMPLETED | E1 (`VehicleColorAnalyzerTest`) |
 | P1 | Structured description | COMPLETED | E1 (`VehicleDescriberTest`) |
-| P2 | LiteRT inference wrapper | REVIEW | E2; requires a model asset to run |
-| P2 | Model weights integration | BLOCKED | No licence-compatible pretrained model bundled |
+| P2 | ONNX Runtime inference wrapper | REVIEW | E2; real model inference verified on JVM (E5), Android wrapper needs a device |
+| P2 | Model weights integration | COMPLETED | E5: YOLOv8n-seg ONNX bundled and run |
 | P3 | CameraX live pipeline | REVIEW | E2; requires device |
 | P3 | Video import pipeline | REVIEW | E2; requires device |
 | P4 | Plate OCR (ML Kit) + OpenCV proposal | REVIEW | E2; requires device |
@@ -43,11 +44,14 @@ A task is COMPLETED only with evidence.
 
 ## What is verified
 
-- 29 engine tests covering Hungarian assignment, ByteTrack ID retention and
+- 30 engine tests covering Hungarian assignment, ByteTrack ID retention and
   occlusion recovery, YOLO segmentation parsing and letterbox mapping, Indian
   plate formats, colour estimation and mask metrics.
-- The Android app assembles: `:app:assembleDebug` produced
-  `app/build/outputs/apk/debug/app-debug.apk`. Android lint reports 0 errors.
+- Real YOLOv8n-seg ONNX inference on `bus.jpg`: Bus at 0.802 confidence with a
+  117x75 mask.
+- The Android app assembles with the bundled model and ONNX Runtime:
+  `:app:assembleDebug` produced `app/build/outputs/apk/debug/app-debug.apk`.
+  Android lint reports 0 errors.
 - The packaged APK requests only `android.permission.CAMERA` (verified with
   `aapt dump permissions`), plus the self-defined AndroidX dynamic-receiver
   permission. No `INTERNET` permission is present.
@@ -57,11 +61,10 @@ A task is COMPLETED only with evidence.
 
 ## What is not verified
 
-- The Android app has not run on a device. Camera, OCR, LiteRT delegates,
-  Compose screens and video processing are implemented but not runtime-tested.
-- No pretrained model is present, so end-to-end detection quality cannot be
-  measured.
-- No FPS, latency, memory or thermal figures are claimed.
+- The Android app has not run on a device. Camera, OCR, the ONNX Runtime
+  Android wrapper, Compose screens and video processing are implemented but
+  not runtime-tested.
+- No FPS, latency, memory or thermal figures are claimed for Android.
 
 ## Next actions
 

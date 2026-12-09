@@ -58,7 +58,7 @@ and the final APK was re-verified.
 | F-05 | Exported JSON can contain plate text and colours | Medium | User-initiated only; export is explicit. UI notes the evidence limits. |
 | F-06 | Annotated bitmaps are not always recycled promptly | Medium | GC reclaims them; processing width is capped by the performance mode. A bitmap pool is future work. |
 | F-07 | ML Kit is a proprietary binary dependency | Low | Free and on-device; it does not require network for Latin recognition. Documented in attribution. |
-| F-08 | Model weights may be AGPL-licensed | Legal | Open: decided when weights are added. No weights bundled. |
+| F-08 | Model weights are AGPL-3.0 (Ultralytics YOLOv8n-seg) | Legal | Open: the app now bundles them; distribution must comply with AGPL or the weights must be replaced |
 | F-09 | Video decoding uses Android's `MediaMetadataRetriever` | Low | Platform-hardened decoder; no custom parser. Malformed files fail gracefully. |
 | F-10 | Session files are plain JSON and readable on a rooted device | Low | Consistent with the tool's non-sensitive nature; no covert data. |
 

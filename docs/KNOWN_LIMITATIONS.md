@@ -1,8 +1,8 @@
 # Known limitations
 
-1. **No pretrained model is bundled.** Inference requires
-   `app/src/main/assets/models/vehicle_seg.tflite`. Without it the app reports
-   "Model not installed" and shows no detections.
+1. **Bundled model is COCO-only.** It detects car, motorcycle, bus and truck.
+   Scooters, auto-rickshaws and vans are not separate classes; Indian-traffic
+   fine-tuning is future work.
 2. **No on-device validation.** The Android app has not run on a phone in this
    environment. Camera, OCR, delegates and UI behaviour are implemented but
    runtime-unverified.
@@ -26,8 +26,9 @@
 11. **JSON-file storage.** No database queries or migrations; large libraries
     will get slow.
 12. **No instrumentation tests.** Only JVM unit tests of the engine exist.
-13. **AGPL model risk.** The preferred YOLO-seg weights are AGPL-3.0; the app's
-    distribution licence must be decided before shipping them.
-14. **Large debug APK.** 225 MB with all ABIs and no minification; release
-    builds need ABI splits and R8.
+13. **AGPL model licence.** The bundled YOLOv8n-seg weights are AGPL-3.0; the
+    app's distribution licence must be made AGPL-compatible or the weights
+    replaced before shipping.
+14. **Large debug APK.** 287 MB with all ABIs, ONNX Runtime and no
+    minification; release builds need ABI splits and R8.
 15. **No release signing or release build.** Only a debug APK exists.

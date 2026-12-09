@@ -22,9 +22,9 @@ implementation.
 
 ### Build artifacts
 
-- Debug APK: 225,064,216 bytes (all ABIs, no minification). Expected to shrink
-  with ABI splits, R8 and a release build.
-- Engine unit test suite: 29 tests, roughly 1.5 minutes including Gradle startup.
+- Debug APK: 287,096,532 bytes (all ABIs, ONNX Runtime native libraries and the
+  13.8 MB model, no minification). Expected to shrink with ABI splits and R8.
+- Engine unit test suite: 30 tests, including one real ONNX inference test.
 
 ## Instrumentation built into the app
 

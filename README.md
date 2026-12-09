@@ -8,8 +8,9 @@ All inference is local. The app declares no network permission.
 
 ## Project status
 
-The pure-Kotlin engine is tested on the JVM (29 tests passing) and the Android
-application assembles to a debug APK with `:app:assembleDebug` (lint: 0 errors).
+The pure-Kotlin engine is tested on the JVM (30 tests passing, including real
+YOLOv8n-seg ONNX inference), and the Android application assembles to a debug
+APK with `:app:assembleDebug` (lint: 0 errors).
 The APK has not been run on a phone or emulator, so camera, OCR and on-device
 inference behaviour are implemented but runtime-unverified. Claims in this
 repository are limited to what was actually run - see
@@ -19,7 +20,7 @@ repository are limited to what was actually run - see
 
 | Area | Implementation |
 |---|---|
-| Vehicle segmentation interface | LiteRT/TFLite YOLO-seg inference wrapper; YOLO post-processing with per-instance masks |
+| Vehicle segmentation interface | ONNX Runtime YOLOv8n-seg inference; YOLO post-processing with per-instance masks |
 | Tracking | ByteTrack-style two-stage association, Kalman boxes, Hungarian matching, trails, direction |
 | Number plates | OpenCV plate-region proposal, on-device ML Kit OCR, Indian format validation (including BH series) |
 | Colour | Mask-gated CIELAB k-means with outlier rejection |
@@ -60,16 +61,18 @@ sdk.dir=D:/path/to/android-sdk
 
 ## Model asset
 
-The app does not ship pretrained weights. Place a YOLO segmentation
-`.tflite` model at:
+A YOLOv8n-seg ONNX model is bundled at:
 
 ```
-app/src/main/assets/models/vehicle_seg.tflite
+app/src/main/assets/models/vehicle_seg.onnx
 ```
 
-Expected tensors are documented in `app/src/main/assets/models/README.md`.
-Without the model, the app reports "Model not installed" and performs no
-detection. It never displays simulated detections.
+It is an Ultralytics YOLOv8n-seg COCO export (AGPL-3.0 - see
+`docs/ATTRIBUTION.md`). The interface is documented in
+`app/src/main/assets/models/README.md`. If loading fails, the app reports
+"Model not installed" and performs no detection. It never displays simulated
+detections. Real inference on `bus.jpg` was verified on the JVM: Bus, 0.802
+confidence, 117x75 mask.
 
 ## Architecture
 
@@ -77,7 +80,7 @@ detection. It never displays simulated detections.
 CameraX / video file
         |
         v
-TfliteVehicleSegmenter  ->  YoloSegPostProcessor (masks, boxes, classes)
+OrtVehicleSegmenter  ->  YoloSegPostProcessor (masks, boxes, classes)
         |
         v
 ByteTracker (Kalman + Hungarian, two-stage association)

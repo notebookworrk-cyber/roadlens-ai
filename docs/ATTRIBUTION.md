@@ -10,7 +10,8 @@ RoadLens AI source: project licence undecided.
 | CameraX | Apache-2.0 | Camera input |
 | DataStore | Apache-2.0 | Settings |
 | Kotlin / kotlinx.coroutines / kotlinx.serialization | Apache-2.0 | Language and local JSON |
-| LiteRT / TensorFlow Lite | Apache-2.0 | On-device inference |
+| LiteRT / TensorFlow Lite | Apache-2.0 | On-device inference (superseded by ONNX Runtime) |
+| ONNX Runtime | MIT | On-device inference (Android AAR) |
 | TensorFlow Lite GPU delegate | Apache-2.0 | Optional acceleration |
 | OpenCV | Apache-2.0 | Image processing |
 | ML Kit Text Recognition | Proprietary binary, free to use | On-device OCR |
@@ -26,12 +27,12 @@ RoadLens AI source: project licence undecided.
 
 ## Model weights
 
-No weights are included. If you add weights, record here:
+`app/src/main/assets/models/vehicle_seg.onnx`:
 
-- Model name and version:
-- Source URL:
-- Licence (for example AGPL-3.0 for Ultralytics YOLO, or Apache-2.0):
-- Changes made (quantisation, fine-tuning):
+- Model: YOLOv8n-seg (COCO instance segmentation)
+- Source: `mobilint/YOLOv8n-seg` on Hugging Face
+- Licence: AGPL-3.0 (Ultralytics) or a commercial Ultralytics licence
+- Changes made: none; exported ONNX file used as-is
 
 Ultralytics YOLO models are AGPL-3.0 or commercial. Distributing them inside an
 app may require the app to be AGPL-compatible, or a commercial licence.

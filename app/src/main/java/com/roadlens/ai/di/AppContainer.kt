@@ -6,8 +6,8 @@ import com.roadlens.ai.data.SettingsRepository
 import com.roadlens.ai.data.settingsDataStore
 import com.roadlens.ai.vision.MlKitOcrEngine
 import com.roadlens.ai.vision.OcrEngine
+import com.roadlens.ai.vision.OrtVehicleSegmenter
 import com.roadlens.ai.vision.PlateIntelligence
-import com.roadlens.ai.vision.TfliteVehicleSegmenter
 import com.roadlens.ai.vision.TrafficAnalyzer
 import com.roadlens.ai.vision.VehicleSegmenter
 import java.io.File
@@ -33,7 +33,7 @@ class AppContainer(context: Context) {
     )
 
     val ocrEngine: OcrEngine = MlKitOcrEngine()
-    val segmenter: VehicleSegmenter = TfliteVehicleSegmenter(appContext)
+    val segmenter: VehicleSegmenter = OrtVehicleSegmenter(appContext)
     val plateIntelligence = PlateIntelligence(ocrEngine)
     val analyzer = TrafficAnalyzer(segmenter, plateIntelligence)
 

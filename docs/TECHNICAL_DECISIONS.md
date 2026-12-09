@@ -80,3 +80,16 @@ can be revisited, but not silently.
 - **Context:** The session summary is built after processing stops.
 - **Decision:** Crop each tracked vehicle from the last available analysed frame and store a PNG.
 - **Consequences:** Some vehicles may have left the scene and get no snapshot. A per-track best-frame buffer is future work.
+
+## TD-014 - ONNX Runtime instead of LiteRT (supersedes TD-004)
+
+- **Context:** No TFLite export toolchain was available, but a real YOLOv8n-seg ONNX export could be downloaded and verified. ONNX Runtime ships both a JVM artifact (for verification) and an Android artifact.
+- **Decision:** Run YOLOv8n-seg through ONNX Runtime on Android (`onnxruntime-android`), and verify the same model on the JVM in an integration test.
+- **Consequences:** Real inference was proven on the JVM (Bus, 0.802 confidence, 117x75 mask). The identical post-processor consumes the Android output. LiteRT is no longer used. ONNX Runtime adds native libraries, raising the APK to 287 MB debug.
+
+## TD-015 - Bundle YOLOv8n-seg weights
+
+- **Context:** The user wants the app usable on a phone, not just an inference scaffold.
+- **Decision:** Bundle `vehicle_seg.onnx` (13.8 MB) from the `mobilint/YOLOv8n-seg` Hugging Face repository.
+- **Consequences:** The app can detect vehicles without extra setup. The weights are AGPL-3.0, so distribution obligations must be resolved (see `docs/ATTRIBUTION.md`). Replacing them with permissive weights only requires swapping the asset.
+

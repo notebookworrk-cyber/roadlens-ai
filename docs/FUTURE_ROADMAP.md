@@ -2,10 +2,9 @@
 
 ## Near term
 
-1. Finish Android build verification and produce a debug APK.
-2. Add a licence-compatible YOLO-seg model and an Indian-traffic sample video.
-3. Run the device acceptance matrix; record real FPS, latency and RAM.
-4. Add instrumentation and screenshot tests for the seven screens.
+1. Install the debug APK on a physical phone and run the device acceptance matrix; record real FPS, latency and RAM.
+2. Replace the AGPL YOLOv8n-seg weights with permissively licensed or Indian-traffic fine-tuned weights.
+3. Add instrumentation and screenshot tests for the seven screens.
 5. Buffer the best frame per track for snapshots (instead of the last frame).
 6. Recycle/pool bitmaps in the camera and overlay paths.
 

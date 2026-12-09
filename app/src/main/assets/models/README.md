@@ -1,30 +1,21 @@
 # Model assets
 
-RoadLens AI does not ship pretrained model weights in this repository. Place a
-compatible model here at build time:
+`vehicle_seg.onnx` is a YOLOv8n-seg COCO instance-segmentation export from
+Ultralytics, downloaded from the `mobilint/YOLOv8n-seg` Hugging Face repository.
 
-```
-app/src/main/assets/models/vehicle_seg.tflite
-```
+## Model interface
 
-## Expected model interface
+- Input: `images` - `[1, 3, 640, 640]`, NCHW, float32, RGB, 0..1.
+- Output 0: `[1, 116, 8400]` - 4 box values, 80 class scores, 32 mask coefficients.
+- Output 1: `[1, 32, 160, 160]` - mask prototypes.
+- COCO class ids used: 2 car, 3 motorcycle, 5 bus, 7 truck.
 
-The current loader supports a YOLOv8/YOLO11-style instance segmentation model
-exported to LiteRT/TFLite:
-
-- Input: `[1, H, W, 3]`, NHWC, `FLOAT32` (0..1 normalised) or `UINT8`.
-- Output 0: `[1, 4 + numClasses + 32, anchors]` (box, class scores, mask coefficients).
-- Output 1: `[1, 32, 160, 160]` (mask prototypes).
-- COCO class ids are mapped as: 2 car, 3 motorcycle, 5 bus, 7 truck. Custom
-  models with extra vehicle classes require updating `YoloSegConfig` in
-  `TfliteVehicleSegmenter.kt`.
-
-If the file is missing, the app reports "Model not installed" and performs no
-detection. It never displays simulated detections.
+The parser derives class count, mask dimensions and prototype size from the
+tensor shapes, so a compatible export with a different resolution still works.
 
 ## Licence
 
-Choose a model whose licence is compatible with your distribution. Ultralytics
-YOLO weights are AGPL-3.0 (or a commercial licence); Apache-2.0 alternatives
-exist. Record the model name, version, source and licence in
-`docs/MODEL_SELECTION.md` and `docs/ATTRIBUTION.md` when you add weights.
+The weights are Ultralytics YOLOv8n-seg, licensed AGPL-3.0 (or a commercial
+Ultralytics licence). Distributing an application that includes these weights
+has AGPL obligations. Replace them with permissively licensed weights if that
+is not acceptable. See `docs/ATTRIBUTION.md` and `docs/MODEL_SELECTION.md`.

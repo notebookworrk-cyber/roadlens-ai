@@ -84,8 +84,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
 
-    implementation(libs.tensorflow.lite)
-    implementation(libs.tensorflow.lite.gpu)
+    implementation(libs.onnxruntime.android)
     implementation(libs.opencv)
     implementation(libs.mlkit.text.recognition)
 

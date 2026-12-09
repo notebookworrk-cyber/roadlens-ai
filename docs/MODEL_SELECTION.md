@@ -22,10 +22,7 @@ selected for release.
 | MediaPipe Image Segmenter (DeepLab) | Lightweight | Apache-2.0 | MediaPipe/LiteRT | Fast, easy | Semantic, not per-instance - does not meet the requirement |
 | MobileSAM | Promptable segmenter | Apache-2.0 | ONNX/TFLite | Good masks | Needs prompts; not a vehicle detector |
 
-**Decision for v0.1:** a model-agnostic YOLO-seg interface, because it is the
-best-supported TFLite path. **Caveat:** the preferred weights are AGPL. If the
-app must ship under a permissive licence, RTMDet-Ins or a Mask R-CNN export is
-the fallback. No weights are bundled, so this decision is reversible.
+**Decision for v0.1:** a model-agnostic YOLO-seg interface. YOLOv8n-seg ONNX weights are bundled and were verified on the JVM (Bus, 0.802 confidence, 117x75 mask). **Caveat:** the weights are AGPL-3.0. If the app must ship under a permissive licence, RTMDet-Ins or a Mask R-CNN export is the fallback; swapping weights requires only replacing the asset.
 
 ## Tracking
 
@@ -55,8 +52,8 @@ inferred.
 
 | Candidate | Licence | Notes |
 |---|---|---|
-| LiteRT / TensorFlow Lite | Apache-2.0 | Chosen; XNNPACK + optional GPU delegate |
-| ONNX Runtime Mobile | MIT | Fallback if only ONNX weights are available |
+| ONNX Runtime (Android + JVM) | MIT | Chosen; same model verified on both targets |
+| LiteRT / TensorFlow Lite | Apache-2.0 | Superseded; no export toolchain was available |
 
 ## Supporting libraries
 

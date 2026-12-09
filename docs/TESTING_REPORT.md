@@ -12,8 +12,8 @@ Command:
 gradle :core:engine:test
 ```
 
-Result: **BUILD SUCCESSFUL - 29 tests passed** (Gradle 8.11.1, JDK 21,
-kotlinx.coroutines 1.9.0, JUnit 4).
+Result: **BUILD SUCCESSFUL - 30 tests passed** (Gradle 8.11.1, JDK 21,
+kotlinx.coroutines 1.9.0, JUnit 4, ONNX Runtime 1.20.0).
 
 | Suite | Tests | What it proves |
 |---|---|---|
@@ -25,9 +25,27 @@ kotlinx.coroutines 1.9.0, JUnit 4).
 | `MaskTest` | 4 | Area, bbox, centroid, IoU, empty mask, crop |
 | `VehicleDescriberTest` | 2 | No unsupported make/model claim; invalid plate is not guessed |
 | `EngineBenchmarkTest` | 1 | Throughput smoke test that reports measured timings |
+| `RealModelInferenceTest` | 1 | Real YOLOv8n-seg ONNX inference on `bus.jpg` |
 
 Test doubles are confined to unit tests; no simulated detector output ships in
 the app.
+
+## Real model inference (verified on JVM)
+
+`RealModelInferenceTest` runs the bundled YOLOv8n-seg ONNX model through ONNX
+Runtime on `bus.jpg`:
+
+```
+MODEL inputs=[input] outputs=[output, onnx::Shape_356]
+OUTPUT shape=[1, 116, 8400]
+OUTPUT shape=[1, 32, 160, 160]
+DETECTION Bus score=0.802 box=Box(left=13.12, top=230.51, right=800.66, bottom=739.54) mask=117x75 maskArea=5598
+PASSED
+```
+
+This proves the model, preprocessing, post-processing and per-instance mask
+generation on real pixels. It does not prove the Android runtime wrapper, which
+requires a device.
 
 ## Android build (verified)
 
@@ -36,9 +54,8 @@ gradle :app:assembleDebug :app:lintDebug
 ```
 
 Result: **BUILD SUCCESSFUL**. `app/build/outputs/apk/debug/app-debug.apk`
-(225,064,216 bytes, debug, all four ABIs). Android lint: **0 errors, 49
-warnings** (45 dependency-update notices, AGP version notices and one cosmetic
-mipmap-folder notice).
+(287,096,532 bytes, debug, all four ABIs, ONNX Runtime + bundled model).
+Android lint: **0 errors, 49 warnings** (mostly dependency-update notices).
 
 Manifest verification with `aapt dump permissions`:
 
