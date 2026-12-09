@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RoadLens" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/roadlens_background</item>
+        <item name="android:statusBarColor">@color/roadlens_background</item>
+        <item name="android:navigationBarColor">@color/roadlens_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
