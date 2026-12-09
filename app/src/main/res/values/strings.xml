@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ROADLENS AI</string>
+    <string name="home_title">Home</string>
+    <string name="live_title">Live Camera</string>
+    <string name="video_lab_title">Video Lab</string>
+    <string name="explorer_title">Vehicles</string>
+    <string name="history_title">Sessions</string>
+    <string name="settings_title">Settings</string>
+</resources>

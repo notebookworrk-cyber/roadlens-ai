@@ -1,0 +1,45 @@
+# ROADLENS AI — Android CI (GitHub Actions)
+#
+# Build route decided by Lucky on 2026-12-09 (T01): the CI builds the debug
+# APK in the cloud because no Android SDK exists on the dev VM or the laptop.
+# No gradlew wrapper jar is committed, so the workflow installs Gradle via
+# gradle/actions/setup-gradle. No signing: debug APK only, for testing on the
+# Vivo T2x. See docs/TECHNICAL_DECISIONS.md (D14).
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: roadlens-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
