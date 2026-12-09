@@ -13,7 +13,7 @@ composeBom = "2024.12.01"
 lifecycle = "2.8.7"
 navigationCompose = "2.8.5"
 cameraX = "1.4.0"
-room = "2.6.1"
+room = "2.8.5"
 datastore = "1.1.1"
 # ML / vision (D2, D6)
 mlkitTextRecognition = "16.0.1"
